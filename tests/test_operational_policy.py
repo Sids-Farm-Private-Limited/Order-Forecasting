@@ -260,6 +260,13 @@ class OperationalForecastPolicyTests(unittest.TestCase):
         self.assertEqual(features["is_city_festival"], 0)
         self.assertEqual(features["lag_7_is_event"], 1)
 
+    def test_only_hyd_and_blr_are_forecast_by_default(self):
+        # PNQ and VGA are paused until HYD/BLR are approved (18 Dec 2026).
+        self.assertEqual(main.FORECAST_LEAD_DAYS, {"HYD": 2, "BLR": 3})
+        self.assertEqual(set(main.MILK_EXPORT_CITIES), {"HYD", "BLR"})
+        self.assertNotIn("PNQ", main.MIN_ISSUED_PRODUCTS_PER_CITY)
+
+    @patch.object(main, "FORECAST_LEAD_DAYS", main.ALL_FORECAST_LEAD_DAYS)
     def test_city_target_dates_follow_required_lead_times(self):
         targets = main._operational_target_dates(pd.Timestamp("2026-08-07"))
         self.assertEqual(targets["HYD"], "2026-08-09")
@@ -267,6 +274,7 @@ class OperationalForecastPolicyTests(unittest.TestCase):
         self.assertEqual(targets["BLR"], "2026-08-10")
         self.assertEqual(targets["PNQ"], "2026-08-10")
 
+    @patch.object(main, "FORECAST_LEAD_DAYS", main.ALL_FORECAST_LEAD_DAYS)
     def test_city_issue_dates_are_derived_from_selected_target(self):
         issue_dates = main._target_issue_dates(pd.Timestamp("2026-08-08"))
         self.assertEqual(issue_dates["HYD"], "2026-08-06")
@@ -317,6 +325,7 @@ class OperationalForecastPolicyTests(unittest.TestCase):
         self.assertEqual(main._festival_features("PNQ", target)["is_city_festival"], 1)
         self.assertEqual(main._festival_features("BLR", target)["is_city_festival"], 0)
 
+    @patch.object(main, "FORECAST_LEAD_DAYS", main.ALL_FORECAST_LEAD_DAYS)
     def test_operational_frame_keeps_only_each_citys_due_target(self):
         rows = []
         for forecast_date in ("2026-08-09", "2026-08-10"):

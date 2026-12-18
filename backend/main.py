@@ -127,11 +127,23 @@ SELECTED_ACTUALS_QUERY_ID = os.getenv("SELECTED_ACTUALS_QUERY_ID")
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN")
 
 KNOWN_CITIES = {"BLR", "HYD", "PNQ", "VGA"}
-FORECAST_LEAD_DAYS = {
+ALL_FORECAST_LEAD_DAYS = {
     "HYD": 2,
     "VGA": 2,
     "BLR": 3,
     "PNQ": 3,
+}
+# Cities that are forecast, issued and shown. HYD and BLR only until their
+# forecasts are approved (decided 18 Dec 2026); add PNQ,VGA here (or via the
+# FORECAST_CITIES env var) to bring them back.
+FORECAST_CITIES = [
+    city.strip().upper()
+    for city in os.getenv("FORECAST_CITIES", "HYD,BLR").split(",")
+    if city.strip().upper() in ALL_FORECAST_LEAD_DAYS
+]
+FORECAST_LEAD_DAYS = {
+    city: lead for city, lead in ALL_FORECAST_LEAD_DAYS.items()
+    if city in FORECAST_CITIES
 }
 JUNK_KEYWORDS = [
     "sample", "test", "demo", "flyer", "newsletter", "letter",
@@ -152,7 +164,7 @@ PRIORITY_PRODUCTS = {
     "Tub Curd",
 }
 
-MILK_EXPORT_CITIES = ["HYD", "VGA", "BLR", "PNQ"]
+MILK_EXPORT_CITIES = [city for city in ["HYD", "VGA", "BLR", "PNQ"] if city in FORECAST_LEAD_DAYS]
 MILK_EXPORT_PRODUCTS = [
     "A2 Buffalo Milk",
     "Double Toned A2 Buffalo Milk",
@@ -2677,7 +2689,8 @@ async def _build_operational_forecast_df(
 MIN_ISSUED_PRODUCTS_PER_CITY = {
     city: CORE_EXPORT_PRODUCT_COUNT for city in FORECAST_LEAD_DAYS
 }
-MIN_ISSUED_PRODUCTS_PER_CITY["PNQ"] = 4
+if "PNQ" in MIN_ISSUED_PRODUCTS_PER_CITY:
+    MIN_ISSUED_PRODUCTS_PER_CITY["PNQ"] = 4
 
 
 def _validate_issuance_inputs(
@@ -3047,6 +3060,11 @@ def _issued_rows_to_operational_df(
     issued_rows: pd.DataFrame,
     target_date: pd.Timestamp,
 ) -> pd.DataFrame:
+    # Older runs also issued PNQ/VGA; show only the cities forecast today.
+    if not issued_rows.empty and "city_cd" in issued_rows:
+        issued_rows = issued_rows[
+            issued_rows["city_cd"].map(_normalize_city_code).isin(FORECAST_LEAD_DAYS)
+        ].reset_index(drop=True)
     if issued_rows.empty:
         return pd.DataFrame(columns=[
             *OPERATIONAL_FORECAST_COLUMNS,

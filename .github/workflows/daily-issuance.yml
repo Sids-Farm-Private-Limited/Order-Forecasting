@@ -41,11 +41,11 @@ jobs:
       REDASH_JOB_POLL_ATTEMPTS: "720"
       QUERY_API_KEY: ${{ secrets.QUERY_API_KEY }}
       SUBSCRIPTION_QUERY_ID: "3085"
-      # 0 = skip 3085: since the 15 Dec fix its PNQ "confirmed" quantities are
-      # ~1.5x actual sales and would inflate the PNQ floor. Issue model total +
-      # known buy-once until 3085 (or its BigQuery version) is verified; then
-      # remove this line (default time limit is 40 minutes).
-      SUBSCRIPTION_ISSUANCE_TIMEOUT_MINUTES: "0"
+      # 3085 runs in ~1.4 s since the 18 Dec rewrite; if it still fails, the
+      # run issues without subscriptions after this many minutes.
+      SUBSCRIPTION_ISSUANCE_TIMEOUT_MINUTES: "10"
+      # PNQ and VGA paused until HYD/BLR forecasts are approved.
+      FORECAST_CITIES: "HYD,BLR"
       KNOWN_BUY_ONCE_QUERY_ID: "3086"
       RECENT_ACTUALS_QUERY_ID: "3101"
       SELECTED_ACTUALS_QUERY_ID: "3114"

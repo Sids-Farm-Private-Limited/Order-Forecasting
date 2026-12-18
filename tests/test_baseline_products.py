@@ -11,7 +11,7 @@ class BaselineProductTests(unittest.TestCase):
         self.assertIn("High Protein Toned Milk", main.MILK_EXPORT_PRODUCTS)
         self.assertEqual(main.CORE_EXPORT_PRODUCT_COUNT, 7)
         self.assertEqual(main.MIN_ISSUED_PRODUCTS_PER_CITY["HYD"], 7)
-        self.assertEqual(main.MIN_ISSUED_PRODUCTS_PER_CITY["PNQ"], 4)
+        self.assertEqual(main.MIN_ISSUED_PRODUCTS_PER_CITY["BLR"], 7)
 
     def test_baseline_is_same_weekday_median_minus_visible_orders(self):
         target = pd.Timestamp("2026-11-26")
