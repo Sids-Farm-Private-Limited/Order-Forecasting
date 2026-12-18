@@ -1,26 +1,48 @@
 {
-  "history": [],
-  "models": {
-    "blr_d3_direct.pkl": {
-      "description": "BLR D-3 direct model",
-      "note": "Recorded when the registry was created (2026-10-27); in production before then.",
-      "promoted_at": "2026-09-09",
-      "sha256": "71da791d3142f6466df1caf59781253d3a989c2bca5eae8831a34162fbf65585",
-      "trained_through": "2026-09-08"
-    },
-    "hyd_d2_direct.pkl": {
+  "history": [
+    {
       "description": "HYD D-2 direct model",
+      "file": "hyd_d2_direct.pkl",
       "note": "Recorded when the registry was created (2026-10-27); in production before then.",
       "promoted_at": "2026-09-09",
+      "replaced_at": "2026-12-18T16:14:39+05:30",
       "sha256": "fed70d7ef047e8339f1341af2993b038dc0b78c7b88ae07c1f9c3f2ed6efab14",
       "trained_through": "2026-09-08"
     },
-    "hyd_d2_direct_focus_direct.pkl": {
+    {
+      "description": "BLR D-3 direct model",
+      "file": "blr_d3_direct.pkl",
+      "note": "Recorded when the registry was created (2026-10-27); in production before then.",
+      "promoted_at": "2026-09-09",
+      "replaced_at": "2026-12-18T16:14:39+05:30",
+      "sha256": "71da791d3142f6466df1caf59781253d3a989c2bca5eae8831a34162fbf65585",
+      "trained_through": "2026-09-08"
+    },
+    {
+      "file": "hyd_d2_direct_focus_direct.pkl",
+      "replaced_at": "2026-12-18T16:14:59+05:30",
+      "retired": "merged into hyd_d2_direct.pkl (one HYD D-2 model for all products)",
       "description": "HYD D-2 direct model, A2 Buffalo / Cow / Toned",
       "note": "Recorded when the registry was created (2026-10-27); in production before then.",
       "promoted_at": "2026-10-10",
       "sha256": "ece9cb5ebf878e583e0925810bce4b066bf24fd6c936294d4f48af634648f3e0",
       "trained_through": "2026-10-04"
+    }
+  ],
+  "models": {
+    "blr_d3_direct.pkl": {
+      "description": "BLR D-3 direct model",
+      "note": "Merged scale-free direct models (one HYD D-2 model for all products replaces hyd_d2_direct + focus). Holdout 15 Nov-12 Dec as issued: HYD 1.74% vs live 1.78%, BLR 3.84% vs live 3.86%. Retrained on data through 2026-12-17.",
+      "promoted_at": "2026-12-18T16:14:39+05:30",
+      "sha256": "f5b931a04bd8f3bc53b7cd1ef455ac8edaaa3b1bd74d52c25b5277a685c99337",
+      "trained_through": "2026-12-17"
+    },
+    "hyd_d2_direct.pkl": {
+      "description": "HYD D-2 direct model",
+      "note": "Merged scale-free direct models (one HYD D-2 model for all products replaces hyd_d2_direct + focus). Holdout 15 Nov-12 Dec as issued: HYD 1.74% vs live 1.78%, BLR 3.84% vs live 3.86%. Retrained on data through 2026-12-17.",
+      "promoted_at": "2026-12-18T16:14:39+05:30",
+      "sha256": "bc4ce55197a835183f8c339a04d87c90d89c27051335ce2e65d19a4454fa2bc8",
+      "trained_through": "2026-12-17"
     },
     "lgbm_model.pkl": {
       "description": "General recursive model (all cities)",

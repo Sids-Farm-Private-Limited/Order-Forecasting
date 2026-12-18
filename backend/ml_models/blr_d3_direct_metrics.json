@@ -2,76 +2,87 @@
   "city": "BLR",
   "lead_days": 3,
   "completed_actual_gap_days": 4,
-  "cutoff": "2026-06-11",
-  "end": "2026-09-08",
-  "model_wape": 3.0693779578985305,
-  "selected_wape": 2.971788805632535,
-  "bias_pct": 0.8170479748749471,
+  "cutoff": "2026-09-19",
+  "end": "2026-12-17",
+  "validation_model_trained_through": "2026-09-18",
+  "final_model_trained_through": "2026-12-17",
+  "model_wape": 4.6872731687970015,
+  "selected_wape": 4.6872731687970015,
+  "bias_pct": 1.019949936652072,
   "selector": {
     "A2 Buffalo Milk": "model",
     "A2 Desi Cow Milk": "model",
-    "Cow Milk": "seasonal_7",
+    "Cow Milk": "model",
     "Curd": "model",
     "Double Toned A2 Buffalo Milk": "model",
-    "Skim Milk": "recent_mean",
+    "High Protein Toned Milk": "model",
+    "Skim Milk": "model",
     "Toned Milk": "model"
   },
   "product_metrics": {
     "A2 Buffalo Milk": {
-      "model_wape": 2.5594891228294623,
-      "same_dow_median_wape": 4.703859873858006,
-      "seasonal_7_wape": 2.7692526665065427,
-      "recent_mean_wape": 3.0827014160792303,
+      "model_wape": 4.759923035028701,
+      "same_dow_median_wape": 8.020237116265392,
+      "seasonal_7_wape": 6.651127582056714,
+      "recent_mean_wape": 6.206894405540545,
       "selected_method": "model",
-      "selected_wape": 2.5594891228294623
+      "selected_wape": 4.759923035028701
     },
     "A2 Desi Cow Milk": {
-      "model_wape": 3.0964534658570297,
-      "same_dow_median_wape": 4.086504580690627,
-      "seasonal_7_wape": 3.5817477096546866,
-      "recent_mean_wape": 3.569415081042989,
+      "model_wape": 5.115349761785497,
+      "same_dow_median_wape": 6.282563916151703,
+      "seasonal_7_wape": 7.635607253927865,
+      "recent_mean_wape": 6.300162134404228,
       "selected_method": "model",
-      "selected_wape": 3.0964534658570297
+      "selected_wape": 5.115349761785497
     },
     "Cow Milk": {
-      "model_wape": 2.716358415263796,
-      "same_dow_median_wape": 3.5431594990228734,
-      "seasonal_7_wape": 2.420692961000971,
-      "recent_mean_wape": 2.7464018387187963,
-      "selected_method": "seasonal_7",
-      "selected_wape": 2.420692961000971
+      "model_wape": 3.7201017741533398,
+      "same_dow_median_wape": 6.0262957960492995,
+      "seasonal_7_wape": 5.573611345601891,
+      "recent_mean_wape": 5.1804708038879905,
+      "selected_method": "model",
+      "selected_wape": 3.7201017741533398
     },
     "Curd": {
-      "model_wape": 6.11089892272536,
-      "same_dow_median_wape": 6.232200493639643,
-      "seasonal_7_wape": 7.13878868426049,
-      "recent_mean_wape": 6.518348748270904,
+      "model_wape": 7.309457375030671,
+      "same_dow_median_wape": 9.580776568865055,
+      "seasonal_7_wape": 10.97818800598154,
+      "recent_mean_wape": 8.844133744871124,
       "selected_method": "model",
-      "selected_wape": 6.11089892272536
+      "selected_wape": 7.309457375030671
     },
     "Double Toned A2 Buffalo Milk": {
-      "model_wape": 3.94217286788529,
-      "same_dow_median_wape": 6.223785389723873,
-      "seasonal_7_wape": 5.111849003844809,
-      "recent_mean_wape": 4.215871074050032,
+      "model_wape": 5.0824105376601585,
+      "same_dow_median_wape": 7.8146744085608715,
+      "seasonal_7_wape": 6.744565478189933,
+      "recent_mean_wape": 6.218080110781297,
       "selected_method": "model",
-      "selected_wape": 3.94217286788529
+      "selected_wape": 5.0824105376601585
+    },
+    "High Protein Toned Milk": {
+      "model_wape": 6.754847198624285,
+      "same_dow_median_wape": 10.582257963967333,
+      "seasonal_7_wape": 10.148993204912411,
+      "recent_mean_wape": 7.930570769545896,
+      "selected_method": "model",
+      "selected_wape": 6.754847198624285
     },
     "Skim Milk": {
-      "model_wape": 4.734930443870336,
-      "same_dow_median_wape": 4.788865298419439,
-      "seasonal_7_wape": 4.590705355036565,
-      "recent_mean_wape": 4.479493141913523,
-      "selected_method": "recent_mean",
-      "selected_wape": 4.479493141913523
+      "model_wape": 5.655259821531778,
+      "same_dow_median_wape": 9.32799215173316,
+      "seasonal_7_wape": 7.292347939829955,
+      "recent_mean_wape": 7.013999190258183,
+      "selected_method": "model",
+      "selected_wape": 5.655259821531778
     },
     "Toned Milk": {
-      "model_wape": 2.9882233299652023,
-      "same_dow_median_wape": 3.638094860248755,
-      "seasonal_7_wape": 3.892007696732856,
-      "recent_mean_wape": 3.4221555952924105,
+      "model_wape": 4.084591885058688,
+      "same_dow_median_wape": 5.8180658098623645,
+      "seasonal_7_wape": 5.091605140825814,
+      "recent_mean_wape": 4.917900438819226,
       "selected_method": "model",
-      "selected_wape": 2.9882233299652023
+      "selected_wape": 4.084591885058688
     }
   }
 }

@@ -1,6 +1,6 @@
 """Monthly challenger check: would retrained direct models beat the live ones?
 
-Trains the HYD D-2, HYD focus and BLR D-3 direct models on the training data
+Trains the HYD D-2 and BLR D-3 direct models on the training data
 minus the last HOLDOUT_DAYS days, once with raw inputs and once scale-free
 (--relative-features), then backtests the live models and both candidate
 sets as issued on that holdout, which none of them has seen.
@@ -39,8 +39,6 @@ GATE_CITIES = ("HYD", "BLR")
 GENERAL_MODELS = ("lgbm_model.pkl", "lgbm_model_hyd.pkl")
 DIRECT_RUNS = (
     ["--city", "HYD", "--lead-days", "2"],
-    ["--city", "HYD", "--lead-days", "2", "--products", "A2 Buffalo Milk", "Cow Milk", "Toned Milk",
-     "--artifact-name", "hyd_d2_direct_focus_direct"],
     ["--city", "BLR", "--lead-days", "3"],
 )
 VARIANTS = {"raw retrain": [], "scale-free retrain": ["--relative-features"]}

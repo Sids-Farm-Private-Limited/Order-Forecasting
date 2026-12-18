@@ -41,7 +41,6 @@ LIVE_MODELS = {
     "lgbm_model_hyd.pkl": "HYD recursive model",
     "hyd_d2_direct.pkl": "HYD D-2 direct model",
     "blr_d3_direct.pkl": "BLR D-3 direct model",
-    "hyd_d2_direct_focus_direct.pkl": "HYD D-2 direct model, A2 Buffalo / Cow / Toned",
 }
 # Companion files the training scripts write next to a model.
 COMPANIONS = ("_metrics.json", "_backtest.csv")

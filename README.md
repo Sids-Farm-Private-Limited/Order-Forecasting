@@ -217,16 +217,22 @@ Live models are listed with checksums in `backend/ml_models/model_registry.json`
 
 | File | What it is | Trained through |
 |---|---|---|
-| `lgbm_model.pkl` | General recursive LightGBM (all cities) | 2026-09-08 |
-| `lgbm_model_hyd.pkl` | HYD recursive LightGBM | 2026-09-08 |
-| `hyd_d2_direct.pkl` | HYD true D-2 model (uses sales through T-3 only) | 2026-09-08 |
-| `hyd_d2_direct_focus_direct.pkl` | HYD D-2 model for A2 Buffalo, Cow and Toned Milk | 2026-10-04 |
-| `blr_d3_direct.pkl` | BLR true D-3 model (uses sales through T-4 only) | 2026-09-08 |
+| `hyd_d2_direct.pkl` | **Issues HYD.** True D-2 model, all products (uses sales through T-3 only) | 2026-12-17 |
+| `blr_d3_direct.pkl` | **Issues BLR.** True D-3 model, all products (uses sales through T-4 only) | 2026-12-17 |
+| `lgbm_model.pkl` | Recursive fallback, all cities: dashboard previews further ahead than D-2/D-3, PNQ/VGA | 2026-09-08 |
+| `lgbm_model_hyd.pkl` | Recursive fallback for HYD previews | 2026-09-08 |
 
-The direct models (`HYD_D2_DIRECT_ENABLED`, `BLR_D3_DIRECT_ENABLED`, both on)
-see exactly the information available at issue time. Features: same-weekday
-lags, rolling means, trend, day/week/month and festival flags. Each model's
-holdout metrics are in its `*_metrics.json` and `*_backtest.csv`.
+The two direct models produce every issued HYD and BLR number. They see
+exactly the information available at issue time and are trained scale-free
+(`--relative-features`: inputs divided by each product's 28-day average), so a
+level shift in demand does not need a retrain to be picked up. Features:
+same-weekday lags, rolling means, trend, day/week/month and festival flags.
+Each model's holdout metrics are in its `*_metrics.json` and `*_backtest.csv`.
+
+On 18 Dec 2026 the separate HYD "focus" model (A2 Buffalo, Cow, Toned) was
+merged into `hyd_d2_direct.pkl`: scored as issued on 15 Nov – 12 Dec, the
+merged scale-free pair had 1.74% (HYD) and 3.84% (BLR) product error against
+1.78% and 3.86% for the previous three models.
 
 **Training data:** `data/raw/redash_exports/procurement_final_total_training.csv`
 (Query 3269, from 2025-05-01) → `ml_pipeline/process_all_data.py` →
@@ -344,8 +350,9 @@ Training never replaces a live model: scripts write to
 
 1. Refresh data: `python scripts\refresh_training_data.py`
 2. Train candidates, e.g.
-   `python ml_pipeline\train_city_direct.py --city HYD --lead-days 2 --holdout-days 90`
-   (also `train_general_lgbm.py`, `train_hyd_lgbm.py`).
+   `python ml_pipeline\train_city_direct.py --city HYD --lead-days 2 --relative-features`
+   and `--city BLR --lead-days 3 --relative-features`
+   (the recursive fallbacks: `train_general_lgbm.py`, `train_hyd_lgbm.py`).
 3. Backtest candidates and live models **as issued**:
    `FORECAST_MODEL_ARTIFACT_DIR=backend/ml_models/candidates python scripts/backtest_as_issued.py --start ... --end ... --output-dir reports/candidate`
    and the same without the variable for the live models.
