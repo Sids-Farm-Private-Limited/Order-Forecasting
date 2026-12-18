@@ -41,6 +41,11 @@ jobs:
       REDASH_JOB_POLL_ATTEMPTS: "720"
       QUERY_API_KEY: ${{ secrets.QUERY_API_KEY }}
       SUBSCRIPTION_QUERY_ID: "3085"
+      # 0 = skip 3085: since the 15 Dec fix its PNQ "confirmed" quantities are
+      # ~1.5x actual sales and would inflate the PNQ floor. Issue model total +
+      # known buy-once until 3085 (or its BigQuery version) is verified; then
+      # remove this line (default time limit is 40 minutes).
+      SUBSCRIPTION_ISSUANCE_TIMEOUT_MINUTES: "0"
       KNOWN_BUY_ONCE_QUERY_ID: "3086"
       RECENT_ACTUALS_QUERY_ID: "3101"
       SELECTED_ACTUALS_QUERY_ID: "3114"

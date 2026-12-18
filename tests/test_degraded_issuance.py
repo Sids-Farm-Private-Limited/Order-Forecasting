@@ -52,6 +52,15 @@ class FetchIssuanceSubscriptionTests(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(df)
         self.assertIn("did not finish", reason)
 
+    async def test_zero_time_limit_skips_the_query_entirely(self):
+        fetch = AsyncMock()
+        with patch.object(main, "fetch_subscription_df_async", new=fetch), \
+                patch.object(main, "SUBSCRIPTION_ISSUANCE_TIMEOUT_MINUTES", 0):
+            df, reason = await main._fetch_issuance_subscription("2026-12-20", True)
+        self.assertIsNone(df)
+        self.assertIn("skipped", reason)
+        fetch.assert_not_called()
+
     async def test_failure_raises_when_degraded_mode_is_off(self):
         failing = AsyncMock(side_effect=RuntimeError("boom"))
         with patch.object(main, "fetch_subscription_df_async", new=failing), \

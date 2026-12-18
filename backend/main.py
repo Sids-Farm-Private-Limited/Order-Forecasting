@@ -2834,6 +2834,14 @@ async def _fetch_issuance_subscription(
     force_refresh: bool,
 ) -> tuple[pd.DataFrame | None, str | None]:
     """Return (subscription_df, None), or (None, reason) when it is unavailable."""
+    if ALLOW_DEGRADED_ISSUANCE and SUBSCRIPTION_ISSUANCE_TIMEOUT_MINUTES <= 0:
+        # Skipped on purpose: no Redash job is started.
+        reason = (
+            f"Query {SUBSCRIPTION_QUERY_ID} skipped "
+            "(SUBSCRIPTION_ISSUANCE_TIMEOUT_MINUTES=0)"
+        )
+        print(f"WARNING: {reason}; issuing without subscriptions", flush=True)
+        return None, reason
     fetch = fetch_subscription_df_async(
         target_date, force_refresh, strict=True, wait_mode="issuance"
     )
