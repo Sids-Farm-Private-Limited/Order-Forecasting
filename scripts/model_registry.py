@@ -10,7 +10,7 @@ Training scripts write to backend/ml_models/candidates/. To promote:
     # 1. backtest the candidates as issued
     FORECAST_MODEL_ARTIFACT_DIR=backend/ml_models/candidates \\
         python scripts/backtest_as_issued.py --start ... --end ...
-    # 2. if they beat the live models (see docs/production_forecast_operations.md)
+    # 2. if they beat the live models (see "Retraining and promoting models" in README.md)
     python scripts/model_registry.py promote --note "HYD 3.9% vs 4.1%, BLR ..."
 
 Usage:

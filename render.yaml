@@ -23,8 +23,6 @@ services:
         sync: false
       - key: PROCUREMENT_TRAINING_QUERY_ID
         sync: false
-      - key: CUTOFF_SNAPSHOT_QUERY_ID
-        sync: false
       - key: REDASH_JOB_POLL_ATTEMPTS
         value: "500"
       - key: CORS_ORIGINS

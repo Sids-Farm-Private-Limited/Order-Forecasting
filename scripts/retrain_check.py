@@ -7,7 +7,7 @@ sets as issued on that holdout, which none of them has seen.
 
 It never promotes anything. A candidate set that has lower product error
 than the live models in both HYD and BLR is reported as passing; promotion
-stays a manual step (docs/production_forecast_operations.md), done by
+stays a manual step (README.md, "Retraining and promoting models"), done by
 retraining that variant on all data and running scripts/model_registry.py.
 
 Run by .github/workflows/monthly-retrain-check.yml; writes the job summary
@@ -118,7 +118,7 @@ def main() -> None:
     verdict = (
         f"**{', '.join(passing)} beat the live models in both HYD and BLR.** Review the per-product "
         "and festival results, then retrain that variant on all data and promote it "
-        "(docs/production_forecast_operations.md)."
+        "(README.md, section 'Retraining and promoting models')."
         if passing else "No retrained set beats the live models in both HYD and BLR; keep the live models."
     )
     report = "\n".join([

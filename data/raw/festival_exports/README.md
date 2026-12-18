@@ -15,13 +15,9 @@ contains incorrect city/date combinations for 2026 Naga Panchami, HYD Ram
 Navami, BLR Holi, and BLR Nagula Chavithi rows from 2024/2025. The analyzer now
 excludes those rows rather than allowing them into uplift recommendations.
 
-Re-run `redash_queries/festival_demand_history_bulk.sql` after Redash
-connectivity is restored, replace the combined export, and run the historical
-audit below. Do not manually rewrite the raw CSV because it is source evidence.
-
-```powershell
-python scripts\audit_historical_festival_data.py
-```
+To refresh, re-run `redash_queries/festival_demand_history_bulk.sql`, replace
+the combined export and re-run `ml_pipeline/analyze_festival_exports.py`. Do
+not manually rewrite the raw CSV because it is source evidence.
 
 ## Current Raw Columns
 

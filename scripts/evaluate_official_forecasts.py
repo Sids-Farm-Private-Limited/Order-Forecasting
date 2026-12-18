@@ -151,7 +151,7 @@ def evaluate(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--minimum-days", type=int, default=28)
-    # A 1%/1% gate was never reachable (see reports/historical_accuracy_audit_2026-09-04.md):
+    # A 1%/1% gate was never reachable (historical accuracy audit, 4 Sep 2026):
     # no artifact, before or after retraining, has cleared it, so it blocked
     # every promotion outright rather than screening for regressions. 4%
     # city / 8% product sits above current measured performance (post-fix:
