@@ -1,12 +1,11 @@
 name: Daily forecast issuance
 
-# Issues the immutable HYD/VGA D-2 and BLR/PNQ D-3 forecast every night and
-# commits it to backend/issued_forecasts/, which the backend loads at startup.
-# Replaces the Windows scheduled task, so no PC has to be on at night.
+# Issues the immutable forecast every night (HYD D-2, BLR D-3) and commits it
+# to backend/issued_forecasts/, which the backend loads at startup.
 on:
   schedule:
-    # 22:05 IST, with retries at 22:50, 23:35 and 01:35 IST. A retry is a
-    # no-op once a run has committed the day's file. GitHub can start
+    # 22:05 IST, with retries at 22:50, 23:35 and 01:35 IST. A retry stops
+    # right after checkout once the day's file exists. GitHub can start
     # scheduled runs hours late; a run before noon IST issues for the
     # previous evening (see LATE_ISSUANCE_UNTIL_HOUR in backend/main.py).
     - cron: "35 16 * * *"
@@ -32,13 +31,12 @@ permissions:
 jobs:
   issue:
     runs-on: ubuntu-latest
-    # Query 3085 takes 10-17 minutes, or longer when the replica is busy,
-    # and runs once per target date (D-2 and D-3).
-    timeout-minutes: 150
+    # All three queries finish within a minute (3101 ~36 s is the slowest).
+    timeout-minutes: 45
     env:
       REDASH_BASE_URL: https://analytics.sidsfarm.in
       REDASH_JOB_POLL_INTERVAL_SECONDS: "5"
-      REDASH_JOB_POLL_ATTEMPTS: "720"
+      REDASH_JOB_POLL_ATTEMPTS: "120"
       QUERY_API_KEY: ${{ secrets.QUERY_API_KEY }}
       SUBSCRIPTION_QUERY_ID: "3085"
       # 3085 runs in ~1.4 s since the 18 Dec rewrite; if it still fails, the
@@ -55,24 +53,41 @@ jobs:
         with:
           ref: main
 
+      # Same rule as default_issue_date(): before 12:00 IST a run belongs to
+      # the previous evening. Retries skip everything once it is issued.
+      - name: Check whether tonight's forecast is already issued
+        id: pending
+        run: |
+          if [ "$(date +%H)" -lt 12 ]; then day=$(date -d yesterday +%F); else day=$(date +%F); fi
+          if [ -f "backend/issued_forecasts/${day}.json" ]; then
+            echo "Forecast for ${day} already issued; nothing to do."
+          else
+            echo "todo=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v6
+        if: steps.pending.outputs.todo == 'true'
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: backend/requirements.txt
 
       - name: Install dependencies
+        if: steps.pending.outputs.todo == 'true'
         run: pip install -r backend/requirements.txt
 
       - name: Validate festival calendars
+        if: steps.pending.outputs.todo == 'true'
         run: python scripts/audit_festival_calendar.py --as-of "$(date +%F)" --lookahead-days 45
 
       - name: Issue today's forecast
         id: issue
+        if: steps.pending.outputs.todo == 'true'
         run: python scripts/issue_daily_forecasts.py --export-ledger ${{ inputs.allow_early && '--allow-early' || '' }}
 
       - name: Commit the issued forecast
         id: commit
+        if: steps.pending.outputs.todo == 'true'
         run: |
           git add backend/issued_forecasts
           if git diff --cached --quiet; then

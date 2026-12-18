@@ -6,6 +6,7 @@ on:
   push:
     paths-ignore:
       - "backend/issued_forecasts/**"
+      - "**.md"
   pull_request:
   workflow_dispatch:
 

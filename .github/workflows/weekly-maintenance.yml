@@ -1,8 +1,8 @@
 name: Weekly forecast maintenance
 
-# Keeps the festival-period profiles learning from finished festivals and
-# reports issued-vs-actual accuracy in the run summary. Sunday 11:00 IST, well
-# clear of the 22:05 nightly issuance.
+# Appends the week's actuals, rebuilds the festival-period profiles from
+# finished festivals and reports issued-vs-actual accuracy in the run summary.
+# Training data is refreshed nightly by daily-issuance.yml. Sunday 11:00 IST.
 on:
   schedule:
     - cron: "30 5 * * 0"
@@ -18,17 +18,14 @@ permissions:
 jobs:
   maintain:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 30
     env:
       REDASH_BASE_URL: https://analytics.sidsfarm.in
       REDASH_JOB_POLL_INTERVAL_SECONDS: "5"
-      REDASH_JOB_POLL_ATTEMPTS: "360"
+      REDASH_JOB_POLL_ATTEMPTS: "120"
       QUERY_API_KEY: ${{ secrets.QUERY_API_KEY }}
-      SUBSCRIPTION_QUERY_ID: "3085"
-      KNOWN_BUY_ONCE_QUERY_ID: "3086"
       RECENT_ACTUALS_QUERY_ID: "3101"
       SELECTED_ACTUALS_QUERY_ID: "3114"
-      PROCUREMENT_TRAINING_QUERY_ID: "3269"
       TZ: Asia/Kolkata
     steps:
       - uses: actions/checkout@v5
@@ -44,27 +41,19 @@ jobs:
       - name: Install dependencies
         run: pip install -r backend/requirements.txt
 
-      - name: Refresh training data through yesterday (models unchanged)
-        run: python scripts/refresh_training_data.py
-
       - name: Refresh actuals, festival profiles and accuracy report
         run: python scripts/weekly_forecast_maintenance.py
 
       - name: Commit refreshed data
         run: |
           git add data/processed/final_actuals.csv \
-            backend/ml_models/festival_period_occurrences.csv \
-            data/raw/redash_exports/procurement_final_total_training.csv \
-            data/processed/training_clean.csv data/processed/training_filled.csv \
-            data/processed/training_features.csv \
-            backend/ml_models/training_clean.csv backend/ml_models/training_filled.csv \
-            backend/ml_models/training_features.csv
+            backend/ml_models/festival_period_occurrences.csv
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0
           fi
           git config user.name "forecast-maintenance-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Weekly refresh of training data, actuals and festival profiles ($(date +%F))"
+          git commit -m "Weekly refresh of actuals and festival profiles ($(date +%F))"
           git pull --rebase origin main
           git push origin HEAD:main
