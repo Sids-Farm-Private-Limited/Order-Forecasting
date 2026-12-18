@@ -1,4 +1,4 @@
-# Sid's Farm — Order Forecasting
+# Sid's Farm : Order Forecasting
 ## User Manual & Technical Reference
 
 Daily milk demand forecast per city and product, issued every night at
