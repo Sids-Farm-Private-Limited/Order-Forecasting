@@ -27,6 +27,21 @@ class SubscriptionQueryTests(unittest.TestCase):
         self.assertIn("over (partition by r.customer_id)", self.sql)
         self.assertNotIn("customer_total", self.sql)
 
+    def test_only_customers_with_recent_deliveries_are_counted(self):
+        # ~14,000 HYD/BLR subscriptions stay 'active' after deliveries stop;
+        # without this filter the query counted ~82k packets vs ~52.6k delivered.
+        self.assertIn("recently_delivered as", self.sql)
+        self.assertIn("left join recently_delivered rd", self.sql)
+        self.assertIn("rd.customer_id is not null", self.sql)
+        self.assertIn("where c.payments_hold is not true", self.sql)
+
+    def test_recent_delivery_window_uses_literal_dates_for_the_index(self):
+        # Through the target CTE the planner scanned all of d2c_order_newfact.
+        block = self.sql.split("recently_delivered as", 1)[1].split("),", 1)[0]
+        self.assertIn("f.delivery_date >= '{{target_date}}'::date - 12", block)
+        self.assertIn("f.delivery_date < '{{target_date}}'::date - 2", block)
+        self.assertNotIn("cross join target", block)
+
     def test_start_date_is_used_when_valid_from_is_missing(self):
         self.assertIn("coalesce(s.valid_from, s.start_date)::date <= t.target_date", self.sql)
 

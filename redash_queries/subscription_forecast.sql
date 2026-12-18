@@ -11,6 +11,20 @@
         AND (ch.valid_upto IS NULL OR ch.valid_upto::date >= t.target_date)
     ),
 
+    -- Customers who actually received milk in the 10 days ending 3 days
+    -- before the target (the data the nightly D-2/D-3 run has). Thousands of
+    -- subscriptions stay 'active' after deliveries stop, and nothing on the
+    -- subscription row tells them apart; only the delivery records do.
+    recently_delivered AS (
+        SELECT DISTINCT f.customer_id
+        FROM d2c_order_newfact f
+        -- Literal dates (not target.target_date) so the delivery_date index
+        -- is used; through the CTE the planner scans all ~12M rows (31 s).
+        WHERE f.delivery_date >= '{{target_date}}'::date - 12
+        AND f.delivery_date < '{{target_date}}'::date - 2
+        AND COALESCE(f.order_volume, 0) > 0
+    ),
+
     subscription_base AS (
         SELECT
             t.target_date,
@@ -66,8 +80,15 @@
         CROSS JOIN target t
         LEFT JOIN customer_holidays ch
             ON ch.cust_id = s.cust_id
+        LEFT JOIN recently_delivered rd
+            ON rd.customer_id = s.cust_id
         WHERE LOWER(TRIM(COALESCE(s.subscription_status, ''))) = 'active'
         AND ch.cust_id IS NULL
+        -- Live customer, or a subscription started/resumed in the same window.
+        AND (
+                rd.customer_id IS NOT NULL
+                OR COALESCE(s.valid_from, s.start_date, s.created_at)::date >= t.target_date - 12
+            )
         AND NOT (
                 (
                     (s.pause_start_date IS NOT NULL OR s.pause_end_date IS NOT NULL)
@@ -195,6 +216,8 @@
             ON ca.cust_id = so.customer_id
         LEFT JOIN customers c
             ON c.id = so.customer_id
+        -- Orders are not created for customers on payment hold.
+        WHERE c.payments_hold IS NOT TRUE
     ),
 
     -- One pass instead of re-joining row_level to a per-customer summary:

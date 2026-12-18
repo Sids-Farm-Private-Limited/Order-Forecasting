@@ -203,6 +203,15 @@ Rules every query follows:
 - For 3085, only `confirmed_qty` is used as the floor; `expected_qty`,
   `at_risk_qty` and `wallet_unknown_qty` are diagnostics
   (`expected = confirmed + at_risk + wallet_unknown`).
+- 3085 counts a subscription only if the customer received milk in the 10
+  days ending 3 days before the target (`recently_delivered`), or the
+  subscription started in that window, and the customer is not on
+  `payments_hold`. Thousands of subscriptions stay `active` after deliveries
+  stop; without this filter (25 Nov – 18 Dec 2026) HYD + BLR showed ~82k
+  packets a day against ~52.6k delivered. With it, `expected_qty` runs about
+  10–15% above delivered subscriptions (normal day-to-day skipping).
+- Subscription quantity: `start_day_qty` is 0 for most rows, so the query
+  falls back to the quantity in the `data` JSON.
 
 > Redash is being retired; the data team is moving these queries to BigQuery
 > with the same output columns.
@@ -366,7 +375,8 @@ promotion is worth reviewing.
 ### Bring Pune and Vijayawada back
 Set `FORECAST_CITIES=HYD,BLR,PNQ,VGA` in the workflow and on Render. Check
 first that Query 3085's PNQ subscription quantities are in line with actual
-sales (in December 2026 they were about 1.5× sales).
+sales (in December 2026 they were about 1.5× sales, before the
+recent-delivery filter was added).
 
 ### Update a Redash query
 Edit the file in `redash_queries/`, run the tests, update the saved query in
