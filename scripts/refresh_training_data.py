@@ -1,7 +1,7 @@
 """Bring the training data up to yesterday without retraining the models.
 
-Same data steps as scripts/daily_refresh.ps1 (fetch Query 3269 incrementally,
-process, fill gaps, build features), so it can run on GitHub Actions. The
+Fetches Query 3269 incrementally, then processes, fills gaps and builds
+features, so it can run on GitHub Actions. The
 served models keep their artifacts; the backend uses the refreshed history
 for lag features and for the "sales data last synced" date on the dashboard.
 

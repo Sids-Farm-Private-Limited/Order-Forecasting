@@ -3634,7 +3634,7 @@ async def debug_components(
 
 @app.post("/api/admin/run_daily_pipeline")
 async def run_daily_pipeline(x_admin_token: str | None = Header(default=None)):
-    """Run the steps of scripts/issue_daily_forecasts.ps1 for an external
+    """Run the daily issuance steps (as in scripts/issue_daily_forecasts.py) for an external
     scheduler. The server must have persistent storage for the history DB.
     """
     if not ADMIN_TOKEN:

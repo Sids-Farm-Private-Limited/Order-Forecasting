@@ -31,12 +31,6 @@ that month was already archived or exported.
 These two queries are offline feature-maintenance tools. They are not called on
 every dashboard request.
 
-## Accuracy diagnostics
-
-- `post_issue_buy_once_arrivals.sql` measures new buy-once quantities and
-  customers created on each calendar day after the city forecast issue date and
-  before delivery. It is an offline diagnostic, not a production forecast input.
-
 ## Environment mapping
 
 ```env
