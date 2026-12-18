@@ -169,7 +169,6 @@
             so.customer_id,
             so.subscription_type,
             so.qty,
-            ov.price_override_amount::numeric AS selling_price,
             (ov.price_override_amount IS NULL) AS missing_price_flag,
             so.qty * COALESCE(ov.price_override_amount, 0) AS row_value,
             CASE
@@ -183,7 +182,10 @@
                     THEN 'PNQ'
                 ELSE 'UNKNOWN'
             END AS city_cd,
-            ov.product_name
+            ov.product_name,
+            c.id AS wallet_customer_id,
+            c.wallet_type,
+            c.current_balance
         FROM subscription_orders so
         JOIN operational_variants ov
             ON ov.variant_id = so.variant_id
@@ -191,50 +193,53 @@
             ON ship_ca.id = so.shipping_address_id
         LEFT JOIN latest_customer_address ca
             ON ca.cust_id = so.customer_id
+        LEFT JOIN customers c
+            ON c.id = so.customer_id
     ),
 
-    customer_total AS (
+    -- One pass instead of re-joining row_level to a per-customer summary:
+    -- the planner under-estimates row_level (~49 rows) and ran that join as
+    -- a nested loop (every row against every customer).
+    with_wallet AS (
         SELECT
-            customer_id,
-            SUM(row_value) AS total_order_value,
-            BOOL_OR(missing_price_flag) AS has_missing_price
-        FROM row_level
-        GROUP BY customer_id
+            r.*,
+            SUM(r.row_value) OVER (PARTITION BY r.customer_id) AS total_order_value,
+            BOOL_OR(r.missing_price_flag) OVER (PARTITION BY r.customer_id) AS has_missing_price
+        FROM row_level r
     ),
 
-    wallet_check AS (
+    classified AS (
         SELECT
-            ct.customer_id,
+            w.customer_id,
+            w.qty,
+            w.city_cd,
+            w.product_name,
             CASE
-                WHEN c.id IS NULL
+                WHEN w.wallet_customer_id IS NULL
                 THEN 'unknown'
-                WHEN LOWER(COALESCE(c.wallet_type, '')) LIKE '%prepaid%'
-                AND (ct.has_missing_price OR c.current_balance IS NULL)
+                WHEN LOWER(COALESCE(w.wallet_type, '')) LIKE '%prepaid%'
+                AND (w.has_missing_price OR w.current_balance IS NULL)
                 THEN 'unknown'
-                WHEN LOWER(COALESCE(c.wallet_type, '')) LIKE '%prepaid%'
-                AND ct.total_order_value > COALESCE(c.current_balance, 0)
+                WHEN LOWER(COALESCE(w.wallet_type, '')) LIKE '%prepaid%'
+                AND w.total_order_value > COALESCE(w.current_balance, 0)
                 THEN 'at_risk'
                 ELSE 'confirmed'
-        END AS wallet_status
-        FROM customer_total ct
-        LEFT JOIN customers c
-            ON c.id = ct.customer_id
+            END AS wallet_status
+        FROM with_wallet w
     )
 
     SELECT
         t.target_date,
         r.city_cd,
         r.product_name,
-        SUM(CASE WHEN COALESCE(w.wallet_status, 'unknown') = 'confirmed' THEN r.qty ELSE 0 END) AS confirmed_qty,
+        SUM(CASE WHEN r.wallet_status = 'confirmed' THEN r.qty ELSE 0 END) AS confirmed_qty,
         SUM(r.qty) AS expected_qty,
-        SUM(CASE WHEN w.wallet_status = 'at_risk' THEN r.qty ELSE 0 END) AS at_risk_qty,
-        SUM(CASE WHEN w.wallet_status = 'unknown' THEN r.qty ELSE 0 END) AS wallet_unknown_qty,
-        COUNT(DISTINCT CASE WHEN COALESCE(w.wallet_status, 'unknown') = 'confirmed' THEN r.customer_id END) AS confirmed_orders,
-        COUNT(DISTINCT CASE WHEN w.wallet_status = 'unknown' THEN r.customer_id END) AS wallet_unknown_orders,
+        SUM(CASE WHEN r.wallet_status = 'at_risk' THEN r.qty ELSE 0 END) AS at_risk_qty,
+        SUM(CASE WHEN r.wallet_status = 'unknown' THEN r.qty ELSE 0 END) AS wallet_unknown_qty,
+        COUNT(DISTINCT CASE WHEN r.wallet_status = 'confirmed' THEN r.customer_id END) AS confirmed_orders,
+        COUNT(DISTINCT CASE WHEN r.wallet_status = 'unknown' THEN r.customer_id END) AS wallet_unknown_orders,
         COUNT(DISTINCT r.customer_id) AS total_orders
-    FROM row_level r
-    LEFT JOIN wallet_check w
-        ON w.customer_id = r.customer_id
+    FROM classified r
     CROSS JOIN target t
     WHERE r.city_cd IN ('HYD', 'VGA', 'BLR', 'PNQ')
     AND r.product_name IN (

@@ -17,9 +17,15 @@ class SubscriptionQueryTests(unittest.TestCase):
 
     def test_missing_price_is_not_silently_wallet_confirmed(self):
         self.assertIn("wallet_unknown_qty", self.sql)
-        self.assertIn("ct.has_missing_price", self.sql)
-        self.assertIn("c.current_balance is null", self.sql)
-        self.assertIn("when c.id is null", self.sql)
+        self.assertIn("w.has_missing_price", self.sql)
+        self.assertIn("w.current_balance is null", self.sql)
+        self.assertIn("when w.wallet_customer_id is null", self.sql)
+
+    def test_wallet_total_is_one_pass_not_a_self_join(self):
+        # Re-joining row_level to a per-customer summary ran as a nested loop
+        # (1-2 hours, often cancelled); the window version takes ~1.4 s.
+        self.assertIn("over (partition by r.customer_id)", self.sql)
+        self.assertNotIn("customer_total", self.sql)
 
     def test_start_date_is_used_when_valid_from_is_missing(self):
         self.assertIn("coalesce(s.valid_from, s.start_date)::date <= t.target_date", self.sql)
