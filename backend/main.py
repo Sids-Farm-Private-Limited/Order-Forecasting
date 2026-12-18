@@ -1,6 +1,7 @@
 import asyncio
 import contextvars
 import io
+import json
 import os
 import pickle
 import time
@@ -2687,13 +2688,17 @@ def _validate_issuance_inputs(
     subscription_df: pd.DataFrame,
     known_df: pd.DataFrame,
     recent_df: pd.DataFrame,
+    subscription_available: bool = True,
 ) -> pd.DataFrame:
-    """Reject incomplete inputs and drop actuals the issue cutoff cannot see."""
-    for name, frame in (
-        ("subscription", subscription_df),
-        ("known_buy_once", known_df),
-        ("recent_actuals", recent_df),
-    ):
+    """Reject incomplete inputs and drop actuals the issue cutoff cannot see.
+
+    subscription_available=False is a degraded issuance: the subscription
+    input is knowingly empty and is not checked.
+    """
+    inputs = [("known_buy_once", known_df), ("recent_actuals", recent_df)]
+    if subscription_available:
+        inputs.insert(0, ("subscription", subscription_df))
+    for name, frame in inputs:
         if frame.empty:
             raise RuntimeError(f"{name} returned no usable rows for {target_date}")
         if frame.duplicated(["city_cd", "product_name"]).any() and name != "recent_actuals":
@@ -2701,7 +2706,7 @@ def _validate_issuance_inputs(
 
     missing_subscription_cities = relevant_cities.difference(
         set(subscription_df["city_cd"])
-    )
+    ) if subscription_available else set()
     if missing_subscription_cities:
         raise RuntimeError(
             f"Subscription input is missing cities {sorted(missing_subscription_cities)} "
@@ -2813,6 +2818,42 @@ def _issue_date_allowed(issue_dt: pd.Timestamp, now: pd.Timestamp | None = None)
     return issue_dt == now.normalize() or issue_dt == default_issue_date(now)
 
 
+# Degraded issuance: the subscription query (3085) only sets a floor under the
+# model total, and that floor did not change any issued number from 26 Oct to
+# 24 Nov 2026. When 3085 fails or runs past its time limit, the run issues the
+# model total plus known buy-once instead of issuing nothing, and records
+# why in the run metadata. Set ALLOW_DEGRADED_ISSUANCE=0 to require 3085.
+ALLOW_DEGRADED_ISSUANCE = os.getenv("ALLOW_DEGRADED_ISSUANCE", "1") != "0"
+SUBSCRIPTION_ISSUANCE_TIMEOUT_MINUTES = float(
+    os.getenv("SUBSCRIPTION_ISSUANCE_TIMEOUT_MINUTES", "40")
+)
+
+
+async def _fetch_issuance_subscription(
+    target_date: str,
+    force_refresh: bool,
+) -> tuple[pd.DataFrame | None, str | None]:
+    """Return (subscription_df, None), or (None, reason) when it is unavailable."""
+    fetch = fetch_subscription_df_async(
+        target_date, force_refresh, strict=True, wait_mode="issuance"
+    )
+    if not ALLOW_DEGRADED_ISSUANCE:
+        return await fetch, None
+    try:
+        return await asyncio.wait_for(
+            fetch, timeout=SUBSCRIPTION_ISSUANCE_TIMEOUT_MINUTES * 60
+        ), None
+    except asyncio.TimeoutError:
+        reason = (
+            f"Query {SUBSCRIPTION_QUERY_ID} did not finish within "
+            f"{SUBSCRIPTION_ISSUANCE_TIMEOUT_MINUTES:g} minutes for {target_date}"
+        )
+    except Exception as exc:  # noqa: BLE001 - any 3085 failure degrades
+        reason = f"Query {SUBSCRIPTION_QUERY_ID} failed for {target_date}: {exc}"
+    print(f"WARNING: {reason}; issuing without subscriptions", flush=True)
+    return None, reason
+
+
 async def _issue_daily_operational_forecast_once(
     issue_date: str,
     *,
@@ -2834,15 +2875,19 @@ async def _issue_daily_operational_forecast_once(
     target_by_city = _operational_target_dates(issue_dt)
     rows: list[dict] = []
     input_metadata = {}
+    degraded_reason: str | None = None
     for target_date in sorted(set(target_by_city.values())):
         relevant_cities = {
             city for city, city_target in target_by_city.items()
             if city_target == target_date
         }
-        subscription_df, known_df, recent_df = await asyncio.gather(
-            fetch_subscription_df_async(
-                target_date, force_refresh, strict=True, wait_mode="issuance"
-            ),
+        if degraded_reason is None:
+            subscription_fetch = _fetch_issuance_subscription(target_date, force_refresh)
+        else:
+            # 3085 already failed for this run; do not wait for it again.
+            subscription_fetch = asyncio.sleep(0, result=(None, degraded_reason))
+        (subscription_df, subscription_error), known_df, recent_df = await asyncio.gather(
+            subscription_fetch,
             fetch_known_buy_once_df_async(
                 target_date, force_refresh, strict=True, wait_mode="issuance"
             ),
@@ -2850,6 +2895,9 @@ async def _issue_daily_operational_forecast_once(
                 target_date, force_refresh, strict=True, wait_mode="issuance"
             ),
         )
+        if subscription_error:
+            degraded_reason = subscription_error
+            subscription_df = _empty_component_df()
         recent_df = _validate_issuance_inputs(
             target_date=target_date,
             issue_date=issue_dt,
@@ -2857,6 +2905,7 @@ async def _issue_daily_operational_forecast_once(
             subscription_df=subscription_df,
             known_df=known_df,
             recent_df=recent_df,
+            subscription_available=not subscription_error,
         )
         target_rows = await run_in_threadpool(
             build_forecast_for_dates,
@@ -2897,6 +2946,11 @@ async def _issue_daily_operational_forecast_once(
             city: int(count)
             for city, count in forecast_df.groupby("city").size().items()
         },
+        # Degraded runs carry no subscription snapshot: their subscription
+        # quantities are 0 because 3085 was unavailable, not because there
+        # were no subscriptions.
+        "degraded": degraded_reason is not None,
+        "degraded_reason": degraded_reason,
     }
     try:
         history_result = await run_in_threadpool(
@@ -2923,6 +2977,8 @@ async def _issue_daily_operational_forecast_once(
         "target_dates": target_by_city,
         "rows_by_city": metadata["rows_by_city"],
         "total_quantity": int(forecast_df["forecast_quantity"].sum()),
+        "degraded": metadata["degraded"],
+        "degraded_reason": degraded_reason,
     }
 
 
@@ -2965,6 +3021,20 @@ async def _build_target_forecast_df(
     ].copy()
 
 
+def _run_is_degraded(metadata_json) -> list[bool] | bool:
+    """True for rows of a run issued without subscription data (3085)."""
+    if metadata_json is None:
+        return False
+
+    def degraded(value) -> bool:
+        try:
+            return bool(json.loads(value or "{}").get("degraded"))
+        except (TypeError, ValueError, AttributeError):
+            return False
+
+    return [degraded(value) for value in metadata_json]
+
+
 def _issued_rows_to_operational_df(
     issued_rows: pd.DataFrame,
     target_date: pd.Timestamp,
@@ -2972,7 +3042,7 @@ def _issued_rows_to_operational_df(
     if issued_rows.empty:
         return pd.DataFrame(columns=[
             *OPERATIONAL_FORECAST_COLUMNS,
-            "forecast_status", "forecast_run_id",
+            "forecast_status", "forecast_run_id", "forecast_degraded",
         ])
     frame = issued_rows.copy().rename(columns={
         "city_cd": "city",
@@ -3024,6 +3094,7 @@ def _issued_rows_to_operational_df(
         issued_rows["issue_date"].notna(), "official_issued", "legacy_issued"
     )
     frame["forecast_run_id"] = frame.get("run_id")
+    frame["forecast_degraded"] = _run_is_degraded(frame.get("metadata_json"))
     stored_p80 = (
         pd.to_numeric(frame["p80_qty"], errors="coerce") if "p80_qty" in frame else None
     )
@@ -3032,7 +3103,7 @@ def _issued_rows_to_operational_df(
         frame["plan_up_to_qty"] = stored_p80.round().fillna(frame["plan_up_to_qty"]).astype(int)
     return frame[[
         *OPERATIONAL_FORECAST_COLUMNS,
-        "forecast_status", "forecast_run_id",
+        "forecast_status", "forecast_run_id", "forecast_degraded",
     ]].sort_values(["forecast_date", "city", "product_name"])
 
 
@@ -4101,6 +4172,7 @@ async def get_operational_forecast(
                 "stale_preview" if used_stale_cache else "live_preview"
             )
             forecast_df["forecast_run_id"] = None
+            forecast_df["forecast_degraded"] = False
         live_cities = set(forecast_df["city"]) - frozen_cities if not forecast_df.empty else set()
         if not frozen_df.empty:
             forecast_df = pd.concat(

@@ -68,6 +68,25 @@ def main() -> None:
     if args.export_ledger and result.get("run_id"):
         result["ledger_file"] = export_run(result["run_id"])
     print(json.dumps(result, indent=2, sort_keys=True, default=str))
+    if result.get("degraded"):
+        _report_degraded(args.issue_date, result.get("degraded_reason"))
+
+
+def _report_degraded(issue_date: str, reason: str | None) -> None:
+    """Flag a degraded issuance to the workflow so it can alert the team."""
+    message = (
+        f"Forecast for {issue_date} was issued WITHOUT subscription data "
+        f"(model total + known buy-once only). Reason: {reason}"
+    )
+    print(f"WARNING: {message}")
+    output = os.getenv("GITHUB_OUTPUT")
+    if output:
+        with open(output, "a", encoding="utf-8") as handle:
+            handle.write("degraded=true\n")
+    summary = os.getenv("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as handle:
+            handle.write(f"**Degraded issuance:** {message}\n")
 
 
 if __name__ == "__main__":

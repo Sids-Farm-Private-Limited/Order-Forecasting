@@ -63,6 +63,7 @@ jobs:
         run: python scripts/audit_festival_calendar.py --as-of "$(date +%F)" --lookahead-days 45
 
       - name: Issue today's forecast
+        id: issue
         run: python scripts/issue_daily_forecasts.py --export-ledger ${{ inputs.allow_early && '--allow-early' || '' }}
 
       - name: Commit the issued forecast
@@ -81,6 +82,21 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           echo "issued=${issued}" >> "$GITHUB_OUTPUT"
+
+      # 3085 (subscriptions) failed or timed out, so the forecast was issued
+      # from the model total + known buy-once. Numbers are usable; say so.
+      - name: Tell the team the forecast is degraded
+        if: steps.issue.outputs.degraded == 'true' && steps.commit.outputs.issued != ''
+        continue-on-error: true
+        env:
+          GOOGLE_CHAT_WEBHOOK_URL: ${{ secrets.GOOGLE_CHAT_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ISSUED: ${{ steps.commit.outputs.issued }}
+        run: |
+          if [ -z "$GOOGLE_CHAT_WEBHOOK_URL" ]; then exit 0; fi
+          curl -sS -X POST -H "Content-Type: application/json; charset=UTF-8" \
+            -d "{\"text\": \"Order forecast for ${ISSUED} was issued without subscription data (Query 3085 unavailable): model total + known buy-once. Log: ${RUN_URL}\"}" \
+            "$GOOGLE_CHAT_WEBHOOK_URL"
 
       # Once per night: only after a run that issued something new.
       - name: Check recent accuracy

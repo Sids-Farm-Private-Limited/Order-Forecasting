@@ -264,6 +264,7 @@ function ForecastView({ tabs }) {
           leadDays: sorted[0]?.lead_time_days,
           issueDate: sorted[0]?.issue_date,
           final: sorted.every(isFrozen),
+          degraded: sorted.some((row) => row.forecast_degraded === true),
           actual,
           difference: compared.reduce((sum, row) => sum + Number(row.difference), 0),
           errorPct: actual ? (100 * absError) / actual : null,
@@ -404,7 +405,7 @@ function ForecastView({ tabs }) {
       ["Product", (row) => row.product_name],
       ["Forecast quantity", (row) => row.forecast_quantity],
       ["Plan up to (P80)", (row) => row.plan_up_to_qty ?? ""],
-      ["Status", (row) => (isFrozen(row) ? "Issued" : "Draft")],
+      ["Status", (row) => (isFrozen(row) ? (row.forecast_degraded === true ? "Issued (no subscription data)" : "Issued") : "Draft")],
       ["Issued on", (row) => row.issue_date ?? ""],
       ["Lead time (days)", (row) => row.lead_time_days],
       ["Confirmed subscriptions", (row) => row.confirmed_subscription_qty],
@@ -557,6 +558,7 @@ function ForecastView({ tabs }) {
                       {group.rows.length} products ·{" "}
                       {group.final
                         ? (group.issueDate ? `issued ${formatDate(group.issueDate)}` : "issued")
+                          + (group.degraded ? " · no subscription data" : "")
                         : (group.issueDate && lockTime(group.issueDate) > now
                           ? `locks ${formatDate(group.issueDate)}`
                           : "draft")}
