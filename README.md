@@ -260,6 +260,13 @@ retrain).
 - Uplifts are learned from past demand windows (`festival_period_occurrences.csv`,
   `data/processed/festival_uplift_recommendations.csv`); only strong, consistent
   effects are applied. Unknown effects are left at 0 rather than guessed.
+- Multi-day holiday dips (Dussehra, Sankranti: HYD/BLR −15–25% for about a
+  week) are applied only for the part the model has not seen yet: the target
+  day's effect is divided by the average effect over the last 7 days of the
+  model's inputs (`FESTIVAL_PERIOD_RELATIVE_ALPHA`, default 1; 0 = full
+  effect). Applying the full effect counted the dip twice late in the window
+  (Dussehra 2026, HYD −9% to −15% on 18–23 Oct). As issued 1 Oct – 17 Dec
+  2026: festival weeks HYD 4.7% → 3.7%, BLR 6.6% → 6.2%; normal days unchanged.
 - `scripts/audit_festival_calendar.py` runs in CI and before every issuance and
   fails if the next 45 days have missing or invalid entries.
 - Before December each year, add next year's calendar from official notices

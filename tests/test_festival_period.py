@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 import pandas as pd
 
@@ -59,3 +60,40 @@ class FestivalPeriodTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RelativeFestivalEffectTests(unittest.TestCase):
+    """The period effect must not be applied again to a dip the model already saw."""
+
+    def _factor(self, target_effect, recent_effects, alpha=1.0):
+        def effect(city, dt):
+            day = pd.Timestamp(dt).normalize()
+            if day == pd.Timestamp("2026-10-22"):
+                return target_effect, "Dussehra / Vijayadashami", 2
+            return recent_effects.get(day, 0.0), None, 0
+        with patch.object(main, "_festival_period_effect", side_effect=effect), \
+                patch.object(main, "FESTIVAL_PERIOD_RELATIVE_ALPHA", alpha), \
+                patch.object(main, "_festival_guardrail_lookup", {}):
+            return main._apply_festival_guardrail(1000, "HYD", "Cow Milk", pd.Timestamp("2026-10-22"), {})
+
+    def test_dip_already_in_the_models_inputs_is_not_cut_twice(self):
+        # HYD D-2: inputs end 19 Oct; the 7 days to 19 Oct were 20% down.
+        recent = {pd.Timestamp("2026-10-19") - pd.Timedelta(days=i): -0.20 for i in range(7)}
+        qty, _, factor, _ = self._factor(-0.20, recent)
+        self.assertEqual(factor, 1.0)
+        self.assertEqual(qty, 1000)
+
+    def test_full_effect_when_the_inputs_are_clean(self):
+        qty, _, factor, _ = self._factor(-0.20, {})
+        self.assertEqual(factor, 0.8)
+        self.assertEqual(qty, 800)
+
+    def test_no_lift_outside_a_festival_window(self):
+        recent = {pd.Timestamp("2026-10-19") - pd.Timedelta(days=i): -0.20 for i in range(7)}
+        qty, _, factor, _ = self._factor(0.0, recent)
+        self.assertEqual((qty, factor), (1000, 1.0))
+
+    def test_alpha_zero_restores_the_full_effect(self):
+        recent = {pd.Timestamp("2026-10-19") - pd.Timedelta(days=i): -0.20 for i in range(7)}
+        _, _, factor, _ = self._factor(-0.20, recent, alpha=0.0)
+        self.assertEqual(factor, 0.8)

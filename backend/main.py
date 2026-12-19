@@ -1720,6 +1720,26 @@ def _apply_blr_hybrid_forecast(
     return prediction, "model"
 
 
+# The model's inputs end at the issue cutoff (target - lead - 1 days). Late in
+# a festival window those inputs already contain the dip, so applying the full
+# period effect counts it twice (Dussehra 2026: HYD -9..-15% on 18-23 Oct).
+# With alpha > 0 the target's effect is divided by alpha x the mean effect over
+# the last 7 days the model saw. Only inside a window: lifting the days after
+# it over-forecast 24-28 Oct by up to 27% (the model recovers by itself).
+# As issued 1 Oct - 17 Dec 2026 (direct models trained through 30 Sep):
+# festival weeks HYD 4.74% -> 3.73%, BLR 6.55% -> 6.17%; normal days unchanged.
+# Set to 0 to apply the full period effect again.
+FESTIVAL_PERIOD_RELATIVE_ALPHA = float(os.getenv("FESTIVAL_PERIOD_RELATIVE_ALPHA", "1.0"))
+
+
+def _festival_effect_in_recent_data(city: str, dt: pd.Timestamp) -> float:
+    lead = ALL_FORECAST_LEAD_DAYS.get(city, 2)
+    cutoff = pd.Timestamp(dt).normalize() - pd.Timedelta(days=lead + 1)
+    return float(np.mean([
+        _festival_period_effect(city, cutoff - pd.Timedelta(days=i))[0] for i in range(7)
+    ]))
+
+
 def _apply_festival_guardrail(
     prediction: int,
     city: str,
@@ -1733,7 +1753,11 @@ def _apply_festival_guardrail(
             and VARALAKSHMI_DAY0_UPLIFT_PCT.get(city, {}).get(product) is not None):
         period_effect = 0.0
     if period_effect:
-        factor = round(1.0 + period_effect, 4)
+        already_seen = (
+            FESTIVAL_PERIOD_RELATIVE_ALPHA * _festival_effect_in_recent_data(city, dt)
+            if FESTIVAL_PERIOD_RELATIVE_ALPHA else 0.0
+        )
+        factor = round((1.0 + period_effect) / (1.0 + already_seen), 4)
         return max(0, int(round(prediction * factor))), f"{period_festival} (period)", factor, period_offset
     if not _festival_guardrail_lookup:
         return prediction, None, 1.0, 0
