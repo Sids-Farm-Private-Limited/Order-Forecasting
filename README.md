@@ -267,6 +267,12 @@ retrain).
   effect). Applying the full effect counted the dip twice late in the window
   (Dussehra 2026, HYD −9% to −15% on 18–23 Oct). As issued 1 Oct – 17 Dec
   2026: festival weeks HYD 4.7% → 3.7%, BLR 6.6% → 6.2%; normal days unchanged.
+- Christmas and New Year dips are applied from 4% instead of 12%
+  (`FESTIVAL_HOLIDAY_SEASON_MIN_EFFECT`; set 0.12 to turn this off). The
+  stretch is ten days of moderate dips (2025: BLR −4% to −9% a day before
+  Christmas, HYD −9% to −13% on 25–28 Dec) that the 12% bar skipped; BLR on
+  21 Dec 2026 was 7% over. One past occurrence only, so it is not backtested;
+  compare with actuals in January.
 - `scripts/audit_festival_calendar.py` runs in CI and before every issuance and
   fails if the next 45 days have missing or invalid entries.
 - Before December each year, add next year's calendar from official notices

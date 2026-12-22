@@ -436,6 +436,14 @@ FESTIVAL_PERIOD_BASELINE_REACH = 42
 FESTIVAL_PERIOD_MIN_EFFECT = 0.12
 FESTIVAL_PERIOD_SHRINK = 0.75
 FESTIVAL_PERIOD_MAX_EFFECT = 0.35
+# Christmas to New Year is a travel / school-holiday stretch: ten days of
+# moderate dips rather than one strong day. In 2025 BLR fell 4-9% a day in
+# the week before Christmas and HYD 9-13% on 25-28 Dec, all under the 12%
+# bar, so none of it was applied and BLR on 21 Dec 2026 came in 7% over.
+# Only one past occurrence exists, so this cannot be backtested; dips (never
+# lifts) of these festivals are applied from 4%.
+FESTIVAL_HOLIDAY_SEASON = {"Christmas", "New Year Day"}
+FESTIVAL_HOLIDAY_SEASON_MIN_EFFECT = float(os.getenv("FESTIVAL_HOLIDAY_SEASON_MIN_EFFECT", "0.04"))
 # Single-day jumps (Ganesh Chaturthi +22-25% and Varalakshmi Vratam +15-16% in
 # HYD, both years) are ironed out by the 3-day smoothing, so a festival's own
 # unsmoothed jump within a day of it is used when no period effect applies.
@@ -513,9 +521,13 @@ def _festival_period_effect(city: str, dt: pd.Timestamp) -> tuple[float, str | N
     for event in nearby.itertuples():
         k = int((dt - event.date).days)
         value = profile.get((event.festival, city, k))
-        if value is not None and abs(value) > abs(best):
+        if value is None:
+            continue
+        holiday_dip = event.festival in FESTIVAL_HOLIDAY_SEASON and value < 0
+        threshold = FESTIVAL_HOLIDAY_SEASON_MIN_EFFECT if holiday_dip else FESTIVAL_PERIOD_MIN_EFFECT
+        if abs(value) >= threshold and abs(value) > abs(best):
             best, best_name, best_k = float(value), event.festival, k
-    if abs(best) < FESTIVAL_PERIOD_MIN_EFFECT:
+    if not best:
         best, best_name, best_k = 0.0, None, 0
         for event in nearby.itertuples():
             k = int((dt - event.date).days)

@@ -17,6 +17,22 @@ class FestivalPeriodTests(unittest.TestCase):
             self.assertLess(effect, -0.10, city)
             self.assertIsNotNone(festival)
 
+    def test_christmas_holiday_dips_below_the_usual_bar_are_applied(self):
+        # HYD's 2025 Christmas dip (9-13% a day) and BLR's pre-Christmas slide
+        # (4-9% a day) are both under the 12% bar used for other festivals.
+        self.assertLess(main._festival_period_effect("HYD", pd.Timestamp("2026-12-26"))[0], -0.05)
+        self.assertLess(main._festival_period_effect("BLR", pd.Timestamp("2026-12-21"))[0], -0.03)
+
+    def test_holiday_season_never_adds_a_small_lift(self):
+        # BLR's profile is +4% eleven days before Christmas: noise, not applied.
+        for day in pd.date_range("2026-12-13", "2027-01-08"):
+            for city in ("HYD", "BLR"):
+                self.assertLessEqual(main._festival_period_effect(city, day)[0], 0.0, (city, day))
+
+    def test_holiday_season_bar_can_be_restored(self):
+        with patch.object(main, "FESTIVAL_HOLIDAY_SEASON_MIN_EFFECT", main.FESTIVAL_PERIOD_MIN_EFFECT):
+            self.assertEqual(main._festival_period_effect("HYD", pd.Timestamp("2026-12-26"))[0], 0.0)
+
     def test_ordinary_day_is_untouched(self):
         for city in main.FORECAST_LEAD_DAYS:
             self.assertEqual(main._festival_period_effect(city, pd.Timestamp("2026-07-08"))[0], 0.0)
