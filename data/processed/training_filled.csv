@@ -602,6 +602,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,BLR,A2 Buffalo Milk,1976,1276,158080.0,1786.0,190.0
 2026-12-23,BLR,A2 Buffalo Milk,1848,1184,147840.0,1654.0,194.0
 2026-12-24,BLR,A2 Buffalo Milk,1697,1073,135760.0,1547.0,150.0
+2026-12-25,BLR,A2 Buffalo Milk,1625,1017,130000.0,1442.0,183.0
 2025-05-01,BLR,A2 Desi Cow Milk,318,224,25440.0,290.0,28.0
 2025-05-02,BLR,A2 Desi Cow Milk,326,219,26080.0,291.0,35.0
 2025-05-03,BLR,A2 Desi Cow Milk,307,217,24560.0,271.0,36.0
@@ -1205,6 +1206,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,BLR,A2 Desi Cow Milk,520,341,41600.0,488.0,32.0
 2026-12-23,BLR,A2 Desi Cow Milk,540,343,43200.0,491.0,49.0
 2026-12-24,BLR,A2 Desi Cow Milk,460,300,36800.0,433.0,27.0
+2026-12-25,BLR,A2 Desi Cow Milk,449,288,35920.0,415.0,34.0
 2025-05-01,BLR,Cow Milk,1739,1078,139120.0,1585.0,154.0
 2025-05-02,BLR,Cow Milk,1728,1060,138240.0,1570.0,158.0
 2025-05-03,BLR,Cow Milk,1742,1055,139360.0,1533.0,209.0
@@ -1808,6 +1810,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,BLR,Cow Milk,1576,1003,126080.0,1430.0,146.0
 2026-12-23,BLR,Cow Milk,1547,979,123760.0,1426.0,121.0
 2026-12-24,BLR,Cow Milk,1478,894,118240.0,1350.0,128.0
+2026-12-25,BLR,Cow Milk,1375,835,110000.0,1273.0,102.0
 2025-05-01,BLR,Curd,156,141,12480.0,89.0,67.0
 2025-05-02,BLR,Curd,152,137,12160.0,87.0,65.0
 2025-05-03,BLR,Curd,166,149,13280.0,83.0,83.0
@@ -2411,6 +2414,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,BLR,Curd,209,193,16720.0,124.0,85.0
 2026-12-23,BLR,Curd,224,205,17920.0,145.0,79.0
 2026-12-24,BLR,Curd,190,176,15200.0,114.0,76.0
+2026-12-25,BLR,Curd,178,159,14240.0,118.0,60.0
 2025-05-01,BLR,Double Toned A2 Buffalo Milk,376,270,30080.0,318.0,58.0
 2025-05-02,BLR,Double Toned A2 Buffalo Milk,420,291,33600.0,341.0,79.0
 2025-05-03,BLR,Double Toned A2 Buffalo Milk,420,285,33600.0,321.0,99.0
@@ -3014,6 +3018,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,BLR,Double Toned A2 Buffalo Milk,450,325,36000.0,387.0,63.0
 2026-12-23,BLR,Double Toned A2 Buffalo Milk,439,313,35120.0,379.0,60.0
 2026-12-24,BLR,Double Toned A2 Buffalo Milk,418,297,33440.0,349.0,69.0
+2026-12-25,BLR,Double Toned A2 Buffalo Milk,374,268,29920.0,322.0,52.0
 2025-05-01,BLR,High Protein Toned Milk,0,0,0.0,0.0,0.0
 2025-05-02,BLR,High Protein Toned Milk,0,0,0.0,0.0,0.0
 2025-05-03,BLR,High Protein Toned Milk,0,0,0.0,0.0,0.0
@@ -3617,6 +3622,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,BLR,High Protein Toned Milk,185,140,14800.0,164.0,21.0
 2026-12-23,BLR,High Protein Toned Milk,151,114,12080.0,138.0,13.0
 2026-12-24,BLR,High Protein Toned Milk,170,120,13600.0,155.0,15.0
+2026-12-25,BLR,High Protein Toned Milk,154,111,12320.0,145.0,9.0
 2025-05-01,BLR,Skim Milk,345,260,27600.0,291.0,54.0
 2025-05-02,BLR,Skim Milk,350,267,28000.0,313.0,37.0
 2025-05-03,BLR,Skim Milk,333,247,26640.0,303.0,30.0
@@ -4220,6 +4226,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,BLR,Skim Milk,406,287,32480.0,368.0,38.0
 2026-12-23,BLR,Skim Milk,437,284,34960.0,379.0,58.0
 2026-12-24,BLR,Skim Milk,403,272,32240.0,349.0,54.0
+2026-12-25,BLR,Skim Milk,343,246,27440.0,310.0,33.0
 2025-05-01,BLR,Toned Milk,0,0,0.0,0.0,0.0
 2025-05-02,BLR,Toned Milk,0,0,0.0,0.0,0.0
 2025-05-03,BLR,Toned Milk,0,0,0.0,0.0,0.0
@@ -4823,6 +4830,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,BLR,Toned Milk,668,452,53440.0,577.0,91.0
 2026-12-23,BLR,Toned Milk,663,456,53040.0,580.0,83.0
 2026-12-24,BLR,Toned Milk,622,422,49760.0,539.0,83.0
+2026-12-25,BLR,Toned Milk,561,387,44880.0,496.0,65.0
 2025-05-01,HYD,A2 Buffalo Milk,13718,8313,1097440.0,12947.0,771.0
 2025-05-02,HYD,A2 Buffalo Milk,13721,8188,1097680.0,12929.0,792.0
 2025-05-03,HYD,A2 Buffalo Milk,13413,8046,1073040.0,12603.0,810.0
@@ -5426,6 +5434,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,HYD,A2 Buffalo Milk,16650,10516,1332000.0,15577.0,1073.0
 2026-12-23,HYD,A2 Buffalo Milk,16441,10362,1315280.0,15408.0,1033.0
 2026-12-24,HYD,A2 Buffalo Milk,16010,10081,1280800.0,14968.0,1042.0
+2026-12-25,HYD,A2 Buffalo Milk,15180,9464,1214400.0,14233.0,947.0
 2025-05-01,HYD,A2 Desi Cow Milk,1327,928,106160.0,1239.0,88.0
 2025-05-02,HYD,A2 Desi Cow Milk,1355,953,108400.0,1257.0,98.0
 2025-05-03,HYD,A2 Desi Cow Milk,1291,905,103280.0,1200.0,91.0
@@ -6029,6 +6038,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,HYD,A2 Desi Cow Milk,1518,1083,121440.0,1395.0,123.0
 2026-12-23,HYD,A2 Desi Cow Milk,1546,1098,123680.0,1389.0,157.0
 2026-12-24,HYD,A2 Desi Cow Milk,1545,1084,123600.0,1369.0,176.0
+2026-12-25,HYD,A2 Desi Cow Milk,1404,1000,112320.0,1289.0,115.0
 2025-05-01,HYD,Cow Milk,7707,4412,616560.0,7355.0,352.0
 2025-05-02,HYD,Cow Milk,7756,4465,620480.0,7296.0,460.0
 2025-05-03,HYD,Cow Milk,7669,4375,613520.0,7222.0,447.0
@@ -6632,6 +6642,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,HYD,Cow Milk,9718,5818,777440.0,9100.0,618.0
 2026-12-23,HYD,Cow Milk,9604,5723,768320.0,9050.0,554.0
 2026-12-24,HYD,Cow Milk,9482,5706,758560.0,8869.0,613.0
+2026-12-25,HYD,Cow Milk,9084,5363,726720.0,8598.0,486.0
 2025-05-01,HYD,Curd,1011,766,80880.0,494.0,517.0
 2025-05-02,HYD,Curd,1427,892,114160.0,483.0,944.0
 2025-05-03,HYD,Curd,1419,870,113520.0,450.0,969.0
@@ -7235,6 +7246,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,HYD,Curd,1383,1249,110640.0,823.0,560.0
 2026-12-23,HYD,Curd,1427,1275,114160.0,840.0,587.0
 2026-12-24,HYD,Curd,1305,1167,104400.0,792.0,513.0
+2026-12-25,HYD,Curd,1341,1180,107280.0,786.0,555.0
 2025-05-01,HYD,Double Toned A2 Buffalo Milk,5446,3379,435680.0,5021.0,425.0
 2025-05-02,HYD,Double Toned A2 Buffalo Milk,5520,3417,441600.0,5050.0,470.0
 2025-05-03,HYD,Double Toned A2 Buffalo Milk,5488,3376,439040.0,4979.0,509.0
@@ -7838,6 +7850,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,HYD,Double Toned A2 Buffalo Milk,5151,3339,412080.0,4763.0,388.0
 2026-12-23,HYD,Double Toned A2 Buffalo Milk,5094,3355,407520.0,4676.0,418.0
 2026-12-24,HYD,Double Toned A2 Buffalo Milk,4979,3218,398320.0,4593.0,386.0
+2026-12-25,HYD,Double Toned A2 Buffalo Milk,4706,3043,376480.0,4360.0,346.0
 2025-05-01,HYD,High Protein Toned Milk,0,0,0.0,0.0,0.0
 2025-05-02,HYD,High Protein Toned Milk,0,0,0.0,0.0,0.0
 2025-05-03,HYD,High Protein Toned Milk,0,0,0.0,0.0,0.0
@@ -8441,6 +8454,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,HYD,High Protein Toned Milk,1686,1243,134880.0,1511.0,175.0
 2026-12-23,HYD,High Protein Toned Milk,1705,1253,136400.0,1501.0,204.0
 2026-12-24,HYD,High Protein Toned Milk,1664,1216,133120.0,1476.0,188.0
+2026-12-25,HYD,High Protein Toned Milk,1512,1115,120960.0,1364.0,148.0
 2025-05-01,HYD,Skim Milk,2286,1514,182880.0,2098.0,188.0
 2025-05-02,HYD,Skim Milk,2289,1502,183120.0,2095.0,194.0
 2025-05-03,HYD,Skim Milk,2268,1502,181440.0,2087.0,181.0
@@ -9044,6 +9058,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,HYD,Skim Milk,2278,1578,182240.0,2082.0,196.0
 2026-12-23,HYD,Skim Milk,2289,1578,183120.0,2078.0,211.0
 2026-12-24,HYD,Skim Milk,2253,1550,180240.0,2052.0,201.0
+2026-12-25,HYD,Skim Milk,2155,1472,172400.0,1953.0,202.0
 2025-05-01,HYD,Toned Milk,0,0,0.0,0.0,0.0
 2025-05-02,HYD,Toned Milk,0,0,0.0,0.0,0.0
 2025-05-03,HYD,Toned Milk,0,0,0.0,0.0,0.0
@@ -9647,6 +9662,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,HYD,Toned Milk,12391,7544,991280.0,11071.0,1320.0
 2026-12-23,HYD,Toned Milk,12303,7526,984240.0,10978.0,1325.0
 2026-12-24,HYD,Toned Milk,12064,7350,965120.0,10781.0,1283.0
+2026-12-25,HYD,Toned Milk,11833,7137,946640.0,10536.0,1297.0
 2025-05-01,PNQ,A2 Buffalo Milk,0,0,0.0,0.0,0.0
 2025-05-02,PNQ,A2 Buffalo Milk,0,0,0.0,0.0,0.0
 2025-05-03,PNQ,A2 Buffalo Milk,1,1,80.0,1.0,0.0
@@ -10250,6 +10266,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,PNQ,A2 Buffalo Milk,221,153,17680.0,194.0,27.0
 2026-12-23,PNQ,A2 Buffalo Milk,219,152,17520.0,178.0,41.0
 2026-12-24,PNQ,A2 Buffalo Milk,208,141,16640.0,188.0,20.0
+2026-12-25,PNQ,A2 Buffalo Milk,220,151,17600.0,182.0,38.0
 2025-05-01,PNQ,A2 Desi Cow Milk,0,0,0.0,0.0,0.0
 2025-05-02,PNQ,A2 Desi Cow Milk,0,0,0.0,0.0,0.0
 2025-05-03,PNQ,A2 Desi Cow Milk,0,0,0.0,0.0,0.0
@@ -10853,6 +10870,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,PNQ,A2 Desi Cow Milk,558,360,44640.0,485.0,73.0
 2026-12-23,PNQ,A2 Desi Cow Milk,554,359,44320.0,478.0,76.0
 2026-12-24,PNQ,A2 Desi Cow Milk,512,341,40960.0,449.0,63.0
+2026-12-25,PNQ,A2 Desi Cow Milk,464,302,37120.0,413.0,51.0
 2025-05-01,PNQ,Cow Milk,0,0,0.0,0.0,0.0
 2025-05-02,PNQ,Cow Milk,0,0,0.0,0.0,0.0
 2025-05-03,PNQ,Cow Milk,0,0,0.0,0.0,0.0
@@ -11456,6 +11474,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,PNQ,Cow Milk,479,287,38320.0,407.0,72.0
 2026-12-23,PNQ,Cow Milk,459,276,36720.0,399.0,60.0
 2026-12-24,PNQ,Cow Milk,453,276,36240.0,379.0,74.0
+2026-12-25,PNQ,Cow Milk,439,259,35120.0,383.0,56.0
 2025-05-01,PNQ,Curd,0,0,0.0,0.0,0.0
 2025-05-02,PNQ,Curd,0,0,0.0,0.0,0.0
 2025-05-03,PNQ,Curd,0,0,0.0,0.0,0.0
@@ -12059,6 +12078,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,PNQ,Curd,18,18,1440.0,6.0,12.0
 2026-12-23,PNQ,Curd,30,28,2400.0,6.0,24.0
 2026-12-24,PNQ,Curd,24,24,1920.0,6.0,18.0
+2026-12-25,PNQ,Curd,18,17,1440.0,6.0,12.0
 2025-05-01,PNQ,Double Toned A2 Buffalo Milk,0,0,0.0,0.0,0.0
 2025-05-02,PNQ,Double Toned A2 Buffalo Milk,0,0,0.0,0.0,0.0
 2025-05-03,PNQ,Double Toned A2 Buffalo Milk,0,0,0.0,0.0,0.0
@@ -12662,6 +12682,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,PNQ,Double Toned A2 Buffalo Milk,0,0,0.0,0.0,0.0
 2026-12-23,PNQ,Double Toned A2 Buffalo Milk,0,0,0.0,0.0,0.0
 2026-12-24,PNQ,Double Toned A2 Buffalo Milk,0,0,0.0,0.0,0.0
+2026-12-25,PNQ,Double Toned A2 Buffalo Milk,0,0,0.0,0.0,0.0
 2025-05-01,PNQ,High Protein Toned Milk,0,0,0.0,0.0,0.0
 2025-05-02,PNQ,High Protein Toned Milk,0,0,0.0,0.0,0.0
 2025-05-03,PNQ,High Protein Toned Milk,0,0,0.0,0.0,0.0
@@ -13265,6 +13286,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,PNQ,High Protein Toned Milk,0,0,0.0,0.0,0.0
 2026-12-23,PNQ,High Protein Toned Milk,0,0,0.0,0.0,0.0
 2026-12-24,PNQ,High Protein Toned Milk,0,0,0.0,0.0,0.0
+2026-12-25,PNQ,High Protein Toned Milk,0,0,0.0,0.0,0.0
 2025-05-01,PNQ,Skim Milk,0,0,0.0,0.0,0.0
 2025-05-02,PNQ,Skim Milk,0,0,0.0,0.0,0.0
 2025-05-03,PNQ,Skim Milk,0,0,0.0,0.0,0.0
@@ -13868,6 +13890,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,PNQ,Skim Milk,0,0,0.0,0.0,0.0
 2026-12-23,PNQ,Skim Milk,0,0,0.0,0.0,0.0
 2026-12-24,PNQ,Skim Milk,0,0,0.0,0.0,0.0
+2026-12-25,PNQ,Skim Milk,0,0,0.0,0.0,0.0
 2025-05-01,PNQ,Toned Milk,0,0,0.0,0.0,0.0
 2025-05-02,PNQ,Toned Milk,0,0,0.0,0.0,0.0
 2025-05-03,PNQ,Toned Milk,0,0,0.0,0.0,0.0
@@ -14471,6 +14494,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,PNQ,Toned Milk,0,0,0.0,0.0,0.0
 2026-12-23,PNQ,Toned Milk,0,0,0.0,0.0,0.0
 2026-12-24,PNQ,Toned Milk,0,0,0.0,0.0,0.0
+2026-12-25,PNQ,Toned Milk,0,0,0.0,0.0,0.0
 2025-05-01,VGA,A2 Buffalo Milk,0,0,0.0,0.0,0.0
 2025-05-02,VGA,A2 Buffalo Milk,0,0,0.0,0.0,0.0
 2025-05-03,VGA,A2 Buffalo Milk,0,0,0.0,0.0,0.0
@@ -15074,6 +15098,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,VGA,A2 Buffalo Milk,160,108,12800.0,127.0,33.0
 2026-12-23,VGA,A2 Buffalo Milk,173,112,13840.0,134.0,39.0
 2026-12-24,VGA,A2 Buffalo Milk,149,98,11920.0,119.0,30.0
+2026-12-25,VGA,A2 Buffalo Milk,150,98,12000.0,112.0,38.0
 2025-05-01,VGA,A2 Desi Cow Milk,0,0,0.0,0.0,0.0
 2025-05-02,VGA,A2 Desi Cow Milk,0,0,0.0,0.0,0.0
 2025-05-03,VGA,A2 Desi Cow Milk,0,0,0.0,0.0,0.0
@@ -15677,6 +15702,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,VGA,A2 Desi Cow Milk,17,15,1360.0,13.0,4.0
 2026-12-23,VGA,A2 Desi Cow Milk,20,17,1600.0,15.0,5.0
 2026-12-24,VGA,A2 Desi Cow Milk,19,15,1520.0,13.0,6.0
+2026-12-25,VGA,A2 Desi Cow Milk,19,16,1520.0,14.0,5.0
 2025-05-01,VGA,Cow Milk,3,2,240.0,3.0,0.0
 2025-05-02,VGA,Cow Milk,2,2,160.0,2.0,0.0
 2025-05-03,VGA,Cow Milk,2,2,160.0,2.0,0.0
@@ -16280,6 +16306,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,VGA,Cow Milk,53,32,4240.0,44.0,9.0
 2026-12-23,VGA,Cow Milk,60,37,4800.0,45.0,15.0
 2026-12-24,VGA,Cow Milk,56,36,4480.0,43.0,13.0
+2026-12-25,VGA,Cow Milk,52,29,4160.0,45.0,7.0
 2025-05-01,VGA,Curd,1,1,80.0,1.0,0.0
 2025-05-02,VGA,Curd,1,1,80.0,1.0,0.0
 2025-05-03,VGA,Curd,1,1,80.0,1.0,0.0
@@ -16883,6 +16910,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,VGA,Curd,12,11,960.0,6.0,6.0
 2026-12-23,VGA,Curd,12,11,960.0,10.0,2.0
 2026-12-24,VGA,Curd,16,14,1280.0,9.0,7.0
+2026-12-25,VGA,Curd,19,17,1520.0,10.0,9.0
 2025-05-01,VGA,Double Toned A2 Buffalo Milk,0,0,0.0,0.0,0.0
 2025-05-02,VGA,Double Toned A2 Buffalo Milk,0,0,0.0,0.0,0.0
 2025-05-03,VGA,Double Toned A2 Buffalo Milk,0,0,0.0,0.0,0.0
@@ -17486,6 +17514,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,VGA,Double Toned A2 Buffalo Milk,59,44,4720.0,38.0,21.0
 2026-12-23,VGA,Double Toned A2 Buffalo Milk,61,46,4880.0,39.0,22.0
 2026-12-24,VGA,Double Toned A2 Buffalo Milk,56,42,4480.0,38.0,18.0
+2026-12-25,VGA,Double Toned A2 Buffalo Milk,49,41,3920.0,38.0,11.0
 2025-05-01,VGA,High Protein Toned Milk,0,0,0.0,0.0,0.0
 2025-05-02,VGA,High Protein Toned Milk,0,0,0.0,0.0,0.0
 2025-05-03,VGA,High Protein Toned Milk,0,0,0.0,0.0,0.0
@@ -18089,6 +18118,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,VGA,High Protein Toned Milk,22,18,1760.0,18.0,4.0
 2026-12-23,VGA,High Protein Toned Milk,25,20,2000.0,17.0,8.0
 2026-12-24,VGA,High Protein Toned Milk,18,14,1440.0,13.0,5.0
+2026-12-25,VGA,High Protein Toned Milk,22,17,1760.0,14.0,8.0
 2025-05-01,VGA,Skim Milk,0,0,0.0,0.0,0.0
 2025-05-02,VGA,Skim Milk,0,0,0.0,0.0,0.0
 2025-05-03,VGA,Skim Milk,0,0,0.0,0.0,0.0
@@ -18692,6 +18722,7 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,VGA,Skim Milk,28,17,2240.0,19.0,9.0
 2026-12-23,VGA,Skim Milk,29,19,2320.0,21.0,8.0
 2026-12-24,VGA,Skim Milk,28,19,2240.0,24.0,4.0
+2026-12-25,VGA,Skim Milk,22,15,1760.0,20.0,2.0
 2025-05-01,VGA,Toned Milk,0,0,0.0,0.0,0.0
 2025-05-02,VGA,Toned Milk,0,0,0.0,0.0,0.0
 2025-05-03,VGA,Toned Milk,0,0,0.0,0.0,0.0
@@ -19295,3 +19326,4 @@ target_date,city_cd,product_name,total_qty,total_orders,total_value,final_subscr
 2026-12-22,VGA,Toned Milk,159,107,12720.0,124.0,35.0
 2026-12-23,VGA,Toned Milk,161,105,12880.0,134.0,27.0
 2026-12-24,VGA,Toned Milk,188,115,15040.0,128.0,60.0
+2026-12-25,VGA,Toned Milk,167,102,13360.0,137.0,30.0
